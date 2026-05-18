@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Models - Next Insurance Network</title>
+    <title>AI Models - Vibe Coding & Content Creation</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -31,6 +31,11 @@
             color: var(--text);
             line-height: 1.5;
             font-size: 14px;
+            min-height: 100vh;
+        }
+
+        html {
+            background: var(--bg);
         }
 
         .container {
@@ -47,7 +52,7 @@
             top: 0;
             z-index: 100;
             backdrop-filter: blur(12px);
-            background: rgba(10, 14, 26, 0.9);
+            background: var(--bg);
         }
 
         h1 {
@@ -486,7 +491,7 @@
     <header>
         <div class="container">
             <h1>AI Model Comparison</h1>
-            <p class="subtitle">Next Insurance Network • Phân tích thị trường AI 2026</p>
+            <p class="subtitle">Vibe Coding & Content Creation • Phân tích thị trường AI 2026</p>
         </div>
     </header>
 
@@ -527,6 +532,9 @@
                     <div class="tab" onclick="filterModels('STRONG')">💪 Strong</div>
                     <div class="tab" onclick="filterModels('MEDIUM')">⚡ Medium</div>
                     <div class="tab" onclick="filterModels('LIGHT')">🟡 Light</div>
+                    <div class="tab" onclick="filterModels('CHAT')">💬 Chat</div>
+                    <div class="tab" onclick="filterModels('CODE')">💻 Code</div>
+                    <div class="tab" onclick="filterModels('RESEARCH')">🔍 Research</div>
                 </div>
 
                 <div class="models-grid" id="modelsGrid"></div>
@@ -566,31 +574,34 @@
 
     <footer>
         <div class="container">
-            <p>© 2026 Next Insurance Network • Cập nhật: Tháng 5, 2026</p>
+            <p>© 2026 Vibe Coding & Content Creation • Cập nhật: Tháng 5, 2026</p>
         </div>
     </footer>
 
     <script>
         const data = {
             models: [
-                {family: 'OpenAI', name: 'GPT-4.1', strength: 'Lập luận mạnh, code giỏi, tuân theo hướng dẫn phức tạp', context: '1M', speed: 'Nhanh', cost: '$$', tier: 'STRONG'},
-                {family: 'OpenAI', name: 'GPT-4o', strength: 'Multimodal (text+image+audio), OCR xuất sắc', context: '128K', speed: 'Rất nhanh', cost: '$$', tier: 'STRONG'},
-                {family: 'OpenAI', name: 'GPT-5.4', strength: 'Mới nhất, kết hợp code + reasoning', context: '1M', speed: 'Nhanh', cost: '$$$', tier: 'STRONG'},
-                {family: 'OpenAI', name: 'O3', strength: 'Chuyên lý luận sâu, toán học, logic', context: '200K', speed: 'Chậm', cost: '$$$', tier: 'STRONG'},
-                {family: 'Anthropic', name: 'Claude Opus 4', strength: 'Viết văn xuất sắc, an toàn cao', context: '200K', speed: 'Vừa', cost: '$$$', tier: 'STRONG'},
-                {family: 'Anthropic', name: 'Claude Sonnet 4.5', strength: 'Cân bằng tốc độ và chất lượng', context: '200K', speed: 'Nhanh', cost: '$$', tier: 'MEDIUM'},
-                {family: 'Anthropic', name: 'Claude Haiku 4.5', strength: 'Cực nhanh, rẻ nhất dòng Claude', context: '200K', speed: 'Cực nhanh', cost: '$', tier: 'LIGHT'},
-                {family: 'Google', name: 'Gemini 2.5 Pro', strength: 'Multimodal mạnh, context siêu dài', context: '1M', speed: 'Vừa', cost: '$$', tier: 'STRONG'},
-                {family: 'Google', name: 'Gemini 2.5 Flash', strength: 'Nhanh, multimodal, chi phí thấp', context: '1M', speed: 'Nhanh', cost: '$', tier: 'MEDIUM'},
-                {family: 'DeepSeek', name: 'DeepSeek V4 Chat', strength: 'Reasoning mạnh, chi phí cực thấp', context: '128K', speed: 'Nhanh', cost: '$', tier: 'STRONG'},
-                {family: 'Grok', name: 'Grok 4', strength: 'Real-time web access, cập nhật mới', context: '256K', speed: 'Vừa', cost: '$$$', tier: 'STRONG'}
+                {family: 'OpenAI', name: 'GPT-4.1', strength: 'Lập luận mạnh, code xuất sắc, tuân theo hướng dẫn phức tạp', context: '1M', speed: 'Nhanh', cost: '$$', tier: 'STRONG', tags: ['CODE','CHAT']},
+                {family: 'OpenAI', name: 'GPT-4o', strength: 'Multimodal (text+image+audio), xử lý ảnh & UI tốt', context: '128K', speed: 'Rất nhanh', cost: '$$', tier: 'STRONG', tags: ['CHAT','CODE']},
+                {family: 'OpenAI', name: 'GPT-5.4', strength: 'Mới nhất, kết hợp code + reasoning nâng cao', context: '1M', speed: 'Nhanh', cost: '$$$', tier: 'STRONG', tags: ['CODE','RESEARCH']},
+                {family: 'OpenAI', name: 'O3', strength: 'Lý luận sâu, toán học, logic phức tạp, research chuyên sâu', context: '200K', speed: 'Chậm', cost: '$$$', tier: 'STRONG', tags: ['RESEARCH']},
+                {family: 'Anthropic', name: 'Claude Opus 4', strength: 'Viết văn xuất sắc, sáng tạo nội dung dài, an toàn cao', context: '200K', speed: 'Vừa', cost: '$$$', tier: 'STRONG', tags: ['CHAT','RESEARCH']},
+                {family: 'Anthropic', name: 'Claude Sonnet 4.5', strength: 'Cân bằng tốc độ và chất lượng, tốt cho automation', context: '200K', speed: 'Nhanh', cost: '$$', tier: 'MEDIUM', tags: ['CHAT','CODE']},
+                {family: 'Anthropic', name: 'Claude Haiku 4.5', strength: 'Cực nhanh, lý tưởng cho chatbot & tác vụ nhẹ', context: '200K', speed: 'Cực nhanh', cost: '$', tier: 'LIGHT', tags: ['CHAT']},
+                {family: 'Google', name: 'Gemini 2.5 Pro', strength: 'Multimodal mạnh, context siêu dài, research tài liệu lớn', context: '1M', speed: 'Vừa', cost: '$$', tier: 'STRONG', tags: ['RESEARCH','CODE']},
+                {family: 'Google', name: 'Gemini 2.5 Flash', strength: 'Nhanh, multimodal, chi phí thấp, dùng tốt cho webapp', context: '1M', speed: 'Nhanh', cost: '$', tier: 'MEDIUM', tags: ['CODE','CHAT']},
+                {family: 'DeepSeek', name: 'DeepSeek V4 Chat', strength: 'Reasoning mạnh, chi phí cực thấp, code & phân tích tốt', context: '128K', speed: 'Nhanh', cost: '$', tier: 'STRONG', tags: ['CODE','RESEARCH']},
+                {family: 'Grok', name: 'Grok 4', strength: 'Real-time web access, tin tức & thông tin mới nhất 24/7', context: '256K', speed: 'Vừa', cost: '$$$', tier: 'STRONG', tags: ['RESEARCH','CHAT']}
             ],
             combos: [
-                {task: 'Phân tích hợp đồng', strong: 'GPT-4.1 + Claude Opus 4', medium: 'Claude Sonnet 4.5 + Gemini 2.5 Flash', light: 'GPT-4.1 Mini + Claude Haiku 4.5'},
-                {task: 'Xử lý biểu mẫu scan', strong: 'GPT-4o + Gemini 2.5 Pro', medium: 'Gemini 2.5 Flash + GPT-4o mini', light: 'Gemini 2.0 Flash Lite'},
-                {task: 'Đánh giá rủi ro', strong: 'O3 + Claude Opus 4', medium: 'GPT-4.1 + Claude Sonnet 4.5', light: 'Claude Sonnet 4.5 (Thinking)'},
-                {task: 'Chatbot khách hàng', strong: 'GPT-4o + Grok 4', medium: 'Claude Sonnet 4.5 + GPT-4o mini', light: 'Claude Haiku 4.5 (Agentic)'},
-                {task: 'Phát hiện gian lận', strong: 'O3 + DeepSeek V4 Pro Max', medium: 'GPT-4.1 + Claude Sonnet 4.5', light: 'Claude Sonnet 4.5 + GPT-4.1 Mini'}
+                {task: 'Code Generation & Debug', strong: 'GPT-4.1 + Claude Opus 4', medium: 'Claude Sonnet 4.5 + GPT-4o', light: 'Claude Haiku 4.5 + GPT-4o mini'},
+                {task: 'Content Writing & SEO', strong: 'Claude Opus 4 + GPT-4.1', medium: 'Claude Sonnet 4.5 + Gemini 2.5 Flash', light: 'Claude Haiku 4.5 + Gemini 2.0 Flash Lite'},
+                {task: 'Web Automation & Scraping', strong: 'GPT-4.1 + DeepSeek V4 Chat', medium: 'Claude Sonnet 4.5 + GPT-4o mini', light: 'Gemini 2.5 Flash + Claude Haiku 4.5'},
+                {task: 'UI/UX Design & Frontend', strong: 'GPT-4o + Claude Opus 4', medium: 'GPT-4.1 + Gemini 2.5 Flash', light: 'Claude Sonnet 4.5 + GPT-4o mini'},
+                {task: 'API Integration & Backend', strong: 'GPT-4.1 + O3', medium: 'Claude Sonnet 4.5 + DeepSeek V4 Chat', light: 'GPT-4.1 Mini + Claude Haiku 4.5'},
+                {task: 'Chat & Customer Support', strong: 'GPT-4o + Claude Opus 4', medium: 'Claude Sonnet 4.5 + GPT-4o mini', light: 'Claude Haiku 4.5 (Agentic)'},
+                {task: 'Research & Data Analysis', strong: 'O3 + Gemini 2.5 Pro', medium: 'GPT-4.1 + Claude Sonnet 4.5', light: 'Gemini 2.5 Flash + DeepSeek V4 Chat'},
+                {task: 'Real-time Info & News', strong: 'Grok 4 + GPT-4o', medium: 'Grok 4 + Gemini 2.5 Flash', light: 'Gemini 2.5 Flash + Claude Haiku 4.5'}
             ],
             groups: [
                 {name: 'OpenAI Codex', count: 25},
@@ -621,7 +632,16 @@
         // Render Models
         function renderModels(filter = 'all') {
             const grid = document.getElementById('modelsGrid');
-            const filtered = filter === 'all' ? data.models : data.models.filter(m => m.tier === filter);
+            let filtered;
+
+            if (filter === 'all') {
+                filtered = data.models;
+            } else if (['STRONG', 'MEDIUM', 'LIGHT'].includes(filter)) {
+                filtered = data.models.filter(m => m.tier === filter);
+            } else {
+                // Filter by tags (CHAT, CODE, RESEARCH)
+                filtered = data.models.filter(m => m.tags && m.tags.includes(filter));
+            }
 
             grid.innerHTML = filtered.map(model => `
                 <div class="model-card">
