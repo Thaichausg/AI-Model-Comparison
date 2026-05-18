@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Models - Next Insurance Network</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0e1a;
+            --card: #1a2332;
+            --border: #2d3748;
+            --cyan: #06b6d4;
+            --purple: #a855f7;
+            --green: #10b981;
+            --yellow: #fbbf24;
+            --orange: #f97316;
+            --text: #f9fafb;
+            --text-dim: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 12px;
+        }
+
+        /* Header */
+        header {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(10, 14, 26, 0.9);
+        }
+
+        h1 {
+            font-size: 18px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--cyan), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-dim);
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        .stat {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--cyan);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        /* Section */
+        section {
+            margin: 24px 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            user-select: none;
+            margin-bottom: 12px;
+        }
+
+        .section-header:hover {
+            border-color: var(--cyan);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .section-icon {
+            font-size: 16px;
+        }
+
+        .toggle-icon {
+            font-size: 12px;
+            color: var(--text-dim);
+            transition: transform 0.3s;
+        }
+
+        .section-header.collapsed .toggle-icon {
+            transform: rotate(-90deg);
+        }
+
+        .section-content {
+            max-height: 5000px;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .section-content.collapsed {
+            max-height: 0;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 6px 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            border-color: var(--cyan);
+        }
+
+        .tab.active {
+            background: var(--cyan);
+            border-color: var(--cyan);
+            color: white;
+        }
+
+        /* Model Cards */
+        .models-grid {
+            display: grid;
+            gap: 8px;
+        }
+
+        .model-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            transition: all 0.2s;
+        }
+
+        .model-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-2px);
+        }
+
+        .model-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .model-family {
+            font-size: 9px;
+            color: var(--purple);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .model-name {
+            font-size: 14px;
+            font-weight: 700;
+            margin: 4px 0;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .tier-badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .tier-strong {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--green);
+            border: 1px solid var(--green);
+        }
+
+        .tier-medium {
+            background: rgba(251, 191, 36, 0.15);
+            color: var(--yellow);
+            border: 1px solid var(--yellow);
+        }
+
+        .tier-light {
+            background: rgba(249, 115, 22, 0.15);
+            color: var(--orange);
+            border: 1px solid var(--orange);
+        }
+
+        .model-strength {
+            color: var(--text-dim);
+            font-size: 12px;
+            margin: 8px 0;
+            line-height: 1.4;
+        }
+
+        .model-specs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+        }
+
+        .spec {
+            text-align: center;
+        }
+
+        .spec-label {
+            font-size: 9px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        .spec-value {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--cyan);
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 2px;
+        }
+
+        /* Combo Cards */
+        .combo-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .combo-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .combo-task {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--cyan);
+        }
+
+        .combo-options {
+            display: grid;
+            gap: 8px;
+        }
+
+        .combo-option {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 10px;
+        }
+
+        .combo-option.strong {
+            border-color: var(--green);
+        }
+
+        .combo-option.medium {
+            border-color: var(--yellow);
+        }
+
+        .combo-option.light {
+            border-color: var(--orange);
+        }
+
+        .combo-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .combo-option.strong .combo-label {
+            color: var(--green);
+        }
+
+        .combo-option.medium .combo-label {
+            color: var(--yellow);
+        }
+
+        .combo-option.light .combo-label {
+            color: var(--orange);
+        }
+
+        .combo-models {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1.4;
+        }
+
+        /* Groups */
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .group-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .group-name {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--purple);
+        }
+
+        .group-count {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--cyan);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .group-models {
+            font-size: 10px;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            padding: 20px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 11px;
+        }
+
+        /* Responsive */
+        @media (min-width: 640px) {
+            body {
+                font-size: 15px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            header {
+                padding: 20px 0;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .subtitle {
+                font-size: 12px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px;
+                margin: 24px 0;
+            }
+
+            .stat {
+                padding: 16px;
+            }
+
+            section {
+                margin: 32px 0;
+            }
+
+            .section-header {
+                padding: 14px;
+            }
+
+            .section-title {
+                font-size: 16px;
+            }
+
+            .models-grid {
+                gap: 12px;
+            }
+
+            .model-card {
+                padding: 16px;
+            }
+
+            .combo-options {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .groups-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .models-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .groups-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .models-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .groups-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>AI Model Comparison</h1>
+            <p class="subtitle">Next Insurance Network • Phân tích thị trường AI 2026</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value">117</div>
+                <div class="stat-label">Tổng Mô Hình</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">95</div>
+                <div class="stat-label">Độc Nhất</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">13</div>
+                <div class="stat-label">Nhóm AI</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">21</div>
+                <div class="stat-label">Trùng Lặp</div>
+            </div>
+        </div>
+
+        <!-- Models Section -->
+        <section id="models">
+            <div class="section-header" onclick="toggleSection('models')">
+                <div class="section-title">
+                    <span class="section-icon">🤖</span>
+                    <span>Mô Hình AI Nổi Bật</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+
+            <div class="section-content" id="models-content">
+                <div class="tabs">
+                    <div class="tab active" onclick="filterModels('all')">Tất Cả</div>
+                    <div class="tab" onclick="filterModels('STRONG')">💪 Strong</div>
+                    <div class="tab" onclick="filterModels('MEDIUM')">⚡ Medium</div>
+                    <div class="tab" onclick="filterModels('LIGHT')">🟡 Light</div>
+                </div>
+
+                <div class="models-grid" id="modelsGrid"></div>
+            </div>
+        </section>
+
+        <!-- Combos Section -->
+        <section id="combos">
+            <div class="section-header" onclick="toggleSection('combos')">
+                <div class="section-title">
+                    <span class="section-icon">🔗</span>
+                    <span>Hướng Dẫn Kết Hợp</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+
+            <div class="section-content" id="combos-content">
+                <div class="combo-grid" id="combosGrid"></div>
+            </div>
+        </section>
+
+        <!-- Groups Section -->
+        <section id="groups">
+            <div class="section-header" onclick="toggleSection('groups')">
+                <div class="section-title">
+                    <span class="section-icon">📊</span>
+                    <span>Phân Bố Theo Nhóm</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+
+            <div class="section-content" id="groups-content">
+                <div class="groups-grid" id="groupsGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Next Insurance Network • Cập nhật: Tháng 5, 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        const data = {
+            models: [
+                {family: 'OpenAI', name: 'GPT-4.1', strength: 'Lập luận mạnh, code giỏi, tuân theo hướng dẫn phức tạp', context: '1M', speed: 'Nhanh', cost: '$$', tier: 'STRONG'},
+                {family: 'OpenAI', name: 'GPT-4o', strength: 'Multimodal (text+image+audio), OCR xuất sắc', context: '128K', speed: 'Rất nhanh', cost: '$$', tier: 'STRONG'},
+                {family: 'OpenAI', name: 'GPT-5.4', strength: 'Mới nhất, kết hợp code + reasoning', context: '1M', speed: 'Nhanh', cost: '$$$', tier: 'STRONG'},
+                {family: 'OpenAI', name: 'O3', strength: 'Chuyên lý luận sâu, toán học, logic', context: '200K', speed: 'Chậm', cost: '$$$', tier: 'STRONG'},
+                {family: 'Anthropic', name: 'Claude Opus 4', strength: 'Viết văn xuất sắc, an toàn cao', context: '200K', speed: 'Vừa', cost: '$$$', tier: 'STRONG'},
+                {family: 'Anthropic', name: 'Claude Sonnet 4.5', strength: 'Cân bằng tốc độ và chất lượng', context: '200K', speed: 'Nhanh', cost: '$$', tier: 'MEDIUM'},
+                {family: 'Anthropic', name: 'Claude Haiku 4.5', strength: 'Cực nhanh, rẻ nhất dòng Claude', context: '200K', speed: 'Cực nhanh', cost: '$', tier: 'LIGHT'},
+                {family: 'Google', name: 'Gemini 2.5 Pro', strength: 'Multimodal mạnh, context siêu dài', context: '1M', speed: 'Vừa', cost: '$$', tier: 'STRONG'},
+                {family: 'Google', name: 'Gemini 2.5 Flash', strength: 'Nhanh, multimodal, chi phí thấp', context: '1M', speed: 'Nhanh', cost: '$', tier: 'MEDIUM'},
+                {family: 'DeepSeek', name: 'DeepSeek V4 Chat', strength: 'Reasoning mạnh, chi phí cực thấp', context: '128K', speed: 'Nhanh', cost: '$', tier: 'STRONG'},
+                {family: 'Grok', name: 'Grok 4', strength: 'Real-time web access, cập nhật mới', context: '256K', speed: 'Vừa', cost: '$$$', tier: 'STRONG'}
+            ],
+            combos: [
+                {task: 'Phân tích hợp đồng', strong: 'GPT-4.1 + Claude Opus 4', medium: 'Claude Sonnet 4.5 + Gemini 2.5 Flash', light: 'GPT-4.1 Mini + Claude Haiku 4.5'},
+                {task: 'Xử lý biểu mẫu scan', strong: 'GPT-4o + Gemini 2.5 Pro', medium: 'Gemini 2.5 Flash + GPT-4o mini', light: 'Gemini 2.0 Flash Lite'},
+                {task: 'Đánh giá rủi ro', strong: 'O3 + Claude Opus 4', medium: 'GPT-4.1 + Claude Sonnet 4.5', light: 'Claude Sonnet 4.5 (Thinking)'},
+                {task: 'Chatbot khách hàng', strong: 'GPT-4o + Grok 4', medium: 'Claude Sonnet 4.5 + GPT-4o mini', light: 'Claude Haiku 4.5 (Agentic)'},
+                {task: 'Phát hiện gian lận', strong: 'O3 + DeepSeek V4 Pro Max', medium: 'GPT-4.1 + Claude Sonnet 4.5', light: 'Claude Sonnet 4.5 + GPT-4.1 Mini'}
+            ],
+            groups: [
+                {name: 'OpenAI Codex', count: 25},
+                {name: 'OpenAI', count: 19},
+                {name: 'GitHub Copilot', count: 14},
+                {name: 'Kiro AI', count: 10},
+                {name: 'Mis Code', count: 8},
+                {name: 'BytePlus', count: 7},
+                {name: 'Cline', count: 7},
+                {name: 'Gemini', count: 7},
+                {name: 'Onymous', count: 6},
+                {name: 'DeepSeek', count: 5},
+                {name: 'Grok', count: 4},
+                {name: 'NVIDIA NIM', count: 3},
+                {name: 'Anthropic', count: 2}
+            ]
+        };
+
+        // Toggle Section
+        function toggleSection(sectionId) {
+            const header = event.currentTarget;
+            const content = document.getElementById(sectionId + '-content');
+
+            header.classList.toggle('collapsed');
+            content.classList.toggle('collapsed');
+        }
+
+        // Render Models
+        function renderModels(filter = 'all') {
+            const grid = document.getElementById('modelsGrid');
+            const filtered = filter === 'all' ? data.models : data.models.filter(m => m.tier === filter);
+
+            grid.innerHTML = filtered.map(model => `
+                <div class="model-card">
+                    <div class="model-header">
+                        <div>
+                            <div class="model-family">${model.family}</div>
+                            <div class="model-name">${model.name}</div>
+                        </div>
+                        <div class="tier-badge tier-${model.tier.toLowerCase()}">${model.tier}</div>
+                    </div>
+                    <div class="model-strength">${model.strength}</div>
+                    <div class="model-specs">
+                        <div class="spec">
+                            <div class="spec-label">Context</div>
+                            <div class="spec-value">${model.context}</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-label">Tốc độ</div>
+                            <div class="spec-value">${model.speed}</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-label">Chi phí</div>
+                            <div class="spec-value">${model.cost}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Combos
+        function renderCombos() {
+            const grid = document.getElementById('combosGrid');
+            grid.innerHTML = data.combos.map(combo => `
+                <div class="combo-card">
+                    <div class="combo-task">📋 ${combo.task}</div>
+                    <div class="combo-options">
+                        <div class="combo-option strong">
+                            <div class="combo-label">💪 Strong</div>
+                            <div class="combo-models">${combo.strong}</div>
+                        </div>
+                        <div class="combo-option medium">
+                            <div class="combo-label">⚡ Medium</div>
+                            <div class="combo-models">${combo.medium}</div>
+                        </div>
+                        <div class="combo-option light">
+                            <div class="combo-label">🟡 Light</div>
+                            <div class="combo-models">${combo.light}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Groups
+        function renderGroups() {
+            const grid = document.getElementById('groupsGrid');
+            grid.innerHTML = data.groups.map(group => `
+                <div class="group-card">
+                    <div class="group-name">${group.name}</div>
+                    <div class="group-count">${group.count}</div>
+                    <div class="group-models">mô hình</div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Models
+        function filterModels(tier) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            renderModels(tier);
+        }
+
+        // Initialize
+        renderModels();
+        renderCombos();
+        renderGroups();
+    </script>
+</body>
+</html>
